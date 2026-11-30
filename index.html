@@ -2822,7 +2822,7 @@ body[data-theme="xmas"] #hero button:nth-child(2) {
     };
 
     const APP_STATE = {
-      currentOccasion: 'birthday',
+      currentOccasion: 'christmas',
       recipientName: 'Lan Anh',
       age: '21',
       newsTitle: 'BƯỚC SANG TUỔI MỚI RỰC RỠ!',
@@ -2862,9 +2862,9 @@ body[data-theme="xmas"] #hero button:nth-child(2) {
     let qrGenerator = null;
 
     function initApp() {
+      applyOccasionPreset('christmas', false);
       renderOccasionButtons();
       renderCreatorPresetButtons();
-      applyOccasionPreset('christmas', false);
       initQrCode();
       initDefaultScheduleTime();
       startScheduleCountdownTimer();
