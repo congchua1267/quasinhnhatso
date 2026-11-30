@@ -2004,49 +2004,51 @@ body[data-theme="xmas"] #hero button:nth-child(2) {
         </p>
       </div>
 
-      <div id="authStepOtp" class="hidden space-y-4">
-        <div class="text-center">
-          <div class="w-14 h-14 rounded-2xl bg-amber-100 text-amber-800 flex items-center justify-center text-2xl mx-auto mb-3 shadow-xs">🔐</div>
-          <div class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-[10px] font-mono tracking-widest uppercase mb-1.5 font-bold">BƯỚC 2 / 2 • NHẬP MÃ BẢO MẬT</div>
-          <h3 class="font-serif font-bold text-2xl text-capsule-ink">Xác Thực Mã OTP</h3>
-          <p class="text-xs text-capsule-muted mt-1.5 leading-relaxed">
-            Mã xác thực gồm 6 chữ số đã được gửi tới:<br>
-            <strong id="otpTargetEmailDisplay" class="text-capsule-primary font-mono text-sm">user@gmail.com</strong>
-          </p>
-        </div>
+<div id="authStepOtp" class="hidden space-y-4">
 
-        <div class="bg-amber-50/90 border border-amber-200 rounded-2xl p-3.5 text-left text-xs space-y-2">
-          <div class="flex items-center justify-between">
-            <span class="font-mono text-[11px] font-bold text-amber-900 flex items-center gap-1.5"><span>📬</span> Hộp Thư Đến (Úm Ba La Security)</span>
-            <span class="text-[10px] font-mono text-amber-700 bg-amber-200/60 px-2 py-0.5 rounded-full">Vừa xong</span>
-          </div>
-          <p class="text-capsule-ink text-xs leading-relaxed">
-            Mã OTP của bạn là: <strong id="otpDisplayHint" class="text-base font-mono text-capsule-primary font-bold px-2.5 py-0.5 bg-white rounded border border-amber-300 inline-block tracking-wider">849201</strong>
-          </p>
-          <div class="flex items-center justify-between pt-1 border-t border-amber-200/60">
-            <span class="text-[10px] text-amber-800/80">Hiệu lực trong 5 phút</span>
-            <button type="button" onclick="autoFillOtp()" class="text-[11px] font-bold text-capsule-primary hover:underline cursor-pointer flex items-center gap-1"><span>📋 Tự động điền mã này</span></button>
-          </div>
-        </div>
+  <div class="text-center">
+    <div class="w-14 h-14 rounded-2xl bg-amber-100 text-amber-800 flex items-center justify-center text-2xl mx-auto mb-3">
+      ✉️
+    </div>
 
-        <form onsubmit="handleVerifyOtpSubmit(event)" class="space-y-3">
-          <div>
-            <label class="block text-[11px] font-mono text-capsule-muted uppercase mb-1.5 text-center font-semibold">Nhập 6 chữ số mã xác thực</label>
-            <input type="text" id="authOtpInput" maxlength="6" pattern="[0-9]{6}" inputmode="numeric" required placeholder="------" class="w-full text-center tracking-[0.45em] font-mono font-bold text-2xl sm:text-3xl py-3 rounded-xl border border-capsule-surfaceDark bg-capsule-bg text-capsule-ink focus:outline-none focus:ring-2 focus:ring-capsule-primary/40">
-          </div>
-          <button type="submit" id="btnVerifyOtp" class="w-full py-3 rounded-xl bg-capsule-primary hover:bg-capsule-primaryHover text-capsule-card text-xs sm:text-sm font-semibold transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer">
-            <span>✨ Xác Nhận & Kích Hoạt 1 Lượt Free</span>
-          </button>
-        </form>
+    <h3 class="font-serif font-bold text-2xl text-capsule-ink">
+      Kiểm Tra Hộp Thư Của Bạn
+    </h3>
 
-        <div class="flex items-center justify-between text-xs pt-1">
-          <button type="button" onclick="backToEmailStep()" class="text-capsule-muted hover:text-capsule-ink underline cursor-pointer">← Đổi email khác</button>
-          <div id="otpResendBox" class="text-right font-mono text-[11px]">
-            <span id="otpCountdownText" class="text-capsule-muted">Gửi lại mã sau (59s)</span>
-            <button type="button" id="btnResendOtp" onclick="resendOtpCode()" class="hidden text-capsule-primary font-bold hover:underline cursor-pointer">🔄 Gửi lại mã mới</button>
-          </div>
-        </div>
-      </div>
+    <p class="text-xs text-capsule-muted mt-2 leading-relaxed">
+      Úm Ba La đã gửi liên kết xác thực đến:
+    </p>
+
+    <strong id="otpTargetEmailDisplay"
+      class="text-capsule-primary font-mono text-sm">
+    </strong>
+  </div>
+
+  <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 text-center space-y-2">
+    <div class="text-3xl">📬</div>
+
+    <p class="text-sm font-semibold text-capsule-ink">
+      Một email xác thực đang chờ bạn!
+    </p>
+
+    <p class="text-xs text-capsule-muted leading-relaxed">
+      Hãy mở hộp thư, tìm email từ Firebase và nhấn
+      vào liên kết đăng nhập để kích hoạt tài khoản.
+    </p>
+  </div>
+
+  <button type="button"
+    onclick="resendOtpCode()"
+    class="w-full py-3 rounded-xl border border-capsule-surfaceDark text-capsule-primary text-sm font-semibold">
+    🔄 Gửi lại liên kết xác thực
+  </button>
+
+  <button type="button"
+    onclick="backToEmailStep()"
+    class="w-full text-xs text-capsule-muted underline">
+    ← Đổi email khác
+  </button>
+</div>
     </div>
   </div>
 
@@ -4807,38 +4809,50 @@ body[data-theme="xmas"] #hero button:nth-child(2) {
       dispatchOtpToEmail(demoEmail);
     }
 
-    function dispatchOtpToEmail(email) {
-      PENDING_OTP_EMAIL = email;
-      GENERATED_OTP_CODE = Math.floor(100000 + Math.random() * 900000).toString();
+async function dispatchOtpToEmail(email) {
+  const btnSend = document.getElementById('btnSendOtp');
 
-      const btnSend = document.getElementById('btnSendOtp');
-      if (btnSend) {
-        btnSend.disabled = true;
-        btnSend.innerHTML = '<span>⏳ Đang gửi mã OTP về ' + email + '...</span>';
-      }
-
-      setTimeout(() => {
-        if (btnSend) {
-          btnSend.disabled = false;
-          btnSend.innerHTML = '<span>📨 Gửi Mã Xác Thực (OTP) Về Mail</span>';
-        }
-
-        document.getElementById('authStepEmail').classList.add('hidden');
-        document.getElementById('authStepOtp').classList.remove('hidden');
-
-        document.getElementById('otpTargetEmailDisplay').textContent = email;
-        document.getElementById('otpDisplayHint').textContent = GENERATED_OTP_CODE;
-
-        const otpInput = document.getElementById('authOtpInput');
-        if (otpInput) {
-          otpInput.value = '';
-          otpInput.focus();
-        }
-
-        startOtpCountdown();
-        showToast(`Đã gửi mã xác thực 6 số tới ${email}!`, '📨');
-      }, 650);
+  try {
+    if (btnSend) {
+      btnSend.disabled = true;
+      btnSend.textContent = '⏳ Đang gửi email xác thực...';
     }
+
+    const actionCodeSettings = {
+      url: window.location.origin + window.location.pathname,
+      handleCodeInApp: true
+    };
+
+    // Firebase gửi liên kết đăng nhập đến email thật
+    await auth.sendSignInLinkToEmail(email, actionCodeSettings);
+
+    // Lưu email để hoàn tất đăng nhập khi người dùng quay lại
+    localStorage.setItem('emailForSignIn', email);
+    PENDING_OTP_EMAIL = email;
+
+    document.getElementById('authStepEmail').classList.add('hidden');
+    document.getElementById('authStepOtp').classList.remove('hidden');
+
+    const targetEmail = document.getElementById('otpTargetEmailDisplay');
+    if (targetEmail) targetEmail.textContent = email;
+
+    showToast('Đã gửi liên kết xác thực đến email của bạn!', '📨');
+
+  } catch (error) {
+    console.error('Firebase Email Link Error:', error);
+
+    showToast(
+      'Không thể gửi email xác thực: ' + error.message,
+      '⚠️'
+    );
+
+  } finally {
+    if (btnSend) {
+      btnSend.disabled = false;
+      btnSend.innerHTML = '<span>📨 Gửi Mã Xác Thực (OTP) Về Mail</span>';
+    }
+  }
+}
 
     function autoFillOtp() {
       const otpInput = document.getElementById('authOtpInput');
@@ -4928,6 +4942,107 @@ body[data-theme="xmas"] #hero button:nth-child(2) {
         }
       }
     }
+
+async function completeFirebaseEmailSignIn() {
+
+  // Kiểm tra URL hiện tại có phải liên kết đăng nhập Firebase không
+  if (!auth.isSignInWithEmailLink(window.location.href)) {
+    return;
+  }
+
+  let email = localStorage.getItem('emailForSignIn');
+
+  // Nếu người dùng mở email trên thiết bị khác
+  if (!email) {
+    email = prompt('Vui lòng nhập lại email đã nhận liên kết xác thực:');
+  }
+
+  if (!email) return;
+
+  try {
+    showToast('Đang xác thực tài khoản...', '⏳');
+
+    const result = await auth.signInWithEmailLink(
+      email,
+      window.location.href
+    );
+
+    const verifiedEmail = result.user.email;
+
+    localStorage.removeItem('emailForSignIn');
+
+    // Xóa tham số xác thực khỏi URL sau khi đăng nhập
+    window.history.replaceState(
+      {},
+      document.title,
+      window.location.origin + window.location.pathname
+    );
+
+    // Kích hoạt tài khoản Úm Ba La sau khi Firebase xác thực thành công
+    activateUmbalaAccount(verifiedEmail);
+
+  } catch (error) {
+    console.error('Firebase Sign-in Error:', error);
+
+    showToast(
+      'Liên kết xác thực không hợp lệ hoặc đã hết hạn. Vui lòng gửi lại!',
+      '⚠️'
+    );
+  }
+}
+
+function activateUmbalaAccount(email) {
+  email = email.toLowerCase();
+
+  const accounts = getAccountsDb();
+
+  if (!accounts[email]) {
+    accounts[email] = {
+      email: email,
+      freeQuota: 1,
+      usedGifts: 0,
+      plan: 'free',
+      planName: 'Gói 1: Dùng Thử (1 Lượt Free)',
+      createdAt: new Date().toISOString()
+    };
+
+    saveAccountsDb(accounts);
+    setCurrentUser(email);
+
+    closeAuthModal();
+    switchMode('creator');
+
+    showToast(
+      'Xác thực thành công! Bạn nhận được 01 lượt tạo quà miễn phí!',
+      '🎉'
+    );
+
+  } else {
+    setCurrentUser(email);
+
+    closeAuthModal();
+    switchMode('creator');
+
+    const user = accounts[email];
+
+    if (user.plan === 'paid') {
+      showToast(
+        `Chào mừng trở lại ${email}! Bạn đang sở hữu gói VIP.`,
+        '👑'
+      );
+    } else if (user.freeQuota > 0) {
+      showToast(
+        `Chào mừng trở lại ${email}! Bạn vẫn còn 1 lượt Free.`,
+        '✨'
+      );
+    } else {
+      showToast(
+        `Tài khoản ${email} đã sử dụng hết lượt Free. Hãy nâng cấp gói!`,
+        '⚠️'
+      );
+    }
+  }
+}
 
     function logoutUser() {
       setCurrentUser(null);
@@ -5382,6 +5497,7 @@ body[data-theme="xmas"] #hero button:nth-child(2) {
 
     window.addEventListener('DOMContentLoaded', () => {
       initApp();
+      completeFirebaseEmailSignIn();
       initSoulUnlock();
       refreshAuthAndQuotaUI();
       initCommunityReviewsSlider();
