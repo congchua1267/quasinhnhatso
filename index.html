@@ -474,6 +474,23 @@ body[data-theme="xmas"] #hero button:nth-child(2) {
     font-size: 9px;
   }
 }
+
+/* ===== CHỈ HIỂN THỊ TRANG TRÍ NOEL KHI CHỌN GIÁNG SINH ===== */
+
+/* Mặc định: ẩn trang trí Giáng Sinh ở tất cả các dịp */
+.xmas-home-decoration,
+.xmas-home-highlights {
+  display: none !important;
+}
+
+/* Chỉ hiện khi theme là Giáng Sinh */
+body[data-theme="xmas"] .xmas-home-decoration {
+  display: block !important;
+}
+
+body[data-theme="xmas"] .xmas-home-highlights {
+  display: grid !important;
+}
 </style>
 </head>
 <body data-theme="birthday" class="relative min-h-screen selection:bg-capsule-primary/20 flex flex-col justify-between">
