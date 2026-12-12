@@ -5387,245 +5387,311 @@ function activateUmbalaAccount(email) {
       showToast('Đã đồng bộ tông màu thiệp theo tính cách người nhận!', '🎨');
     }
 
+
 function generateAiWishes() {
   const btn = document.getElementById('btnAiGenerate');
 
-  const rel = document.getElementById('selectRelationship')?.value || 'Người thương';
-  const per = document.getElementById('selectPersonality')?.value || '';
-  const weather = document.getElementById('selectWeather')?.value || '';
-  const emotion = document.getElementById('selectRealEmotion')?.value || '';
   const name = (document.getElementById('inputRecipientName')?.value || 'bạn').trim();
+  const rel = document.getElementById('selectRelationship')?.value || 'Người thương';
+  const personality = document.getElementById('selectPersonality')?.value || 'đáng mến';
+  const emotion = document.getElementById('selectRealEmotion')?.value || 'Yêu thương và trân trọng';
+  const weather = document.getElementById('selectWeather')?.value || '';
 
   const occasionId = APP_STATE.currentOccasion || 'birthday';
   const preset = OCCASION_PRESETS[occasionId] || OCCASION_PRESETS.birthday;
 
-  // Thư viện lời chúc riêng cho từng dịp
-  const wishLibrary = {
+  // 10 kiểu triển khai lời chúc
+  const styles = [
+    'Chân thành và sâu sắc',
+    'Ngọt ngào và tình cảm',
+    'Hài hước và dí dỏm',
+    'Tinh tế và nhẹ nhàng',
+    'Truyền cảm hứng',
+    'Hoài niệm và xúc động',
+    'Ngắn gọn nhưng ý nghĩa',
+    'Bay bổng và giàu hình ảnh',
+    'Trang trọng và trân quý',
+    'Gần gũi như lời tâm sự'
+  ];
 
+  // Nội dung đặc trưng cho từng dịp
+  const occasions = {
     birthday: {
-      headlines: [
-        `HAPPY BIRTHDAY ${name.toUpperCase()} – TUỔI MỚI RỰC RỠ!`,
-        `CHÚC MỪNG NGÀY ĐẶC BIỆT CỦA ${name.toUpperCase()}!`,
-        `MỘT CHƯƠNG MỚI ĐẦY ĐIỀU KỲ DIỆU DÀNH CHO ${name.toUpperCase()}!`
+      title: 'Sinh nhật',
+      greeting: [
+        'một tuổi mới rực rỡ',
+        'những ước mơ đang chờ được thực hiện',
+        'chiếc bánh sinh nhật và những lời chúc chân thành',
+        'một hành trình trưởng thành mới',
+        'những điều tuyệt vời đang đón chờ phía trước',
+        'thêm một năm sống hết mình và yêu thương bản thân',
+        'những thành tựu xứng đáng với nỗ lực của bạn',
+        'một ngày sinh nhật ngập tràn bất ngờ',
+        'những người luôn yêu quý và đồng hành bên bạn',
+        'một chương mới thật đáng nhớ trong cuộc đời'
       ],
-      bodies: [
-        `Chúc mừng sinh nhật ${name}! Mong tuổi mới sẽ mang đến cho bạn thật nhiều cơ hội tuyệt vời, những chuyến đi đáng nhớ và những ước mơ lần lượt trở thành hiện thực. Hãy luôn tự tin, khỏe mạnh và sống đúng với phiên bản hạnh phúc nhất của mình nhé!`,
-        `Thêm một tuổi mới, thêm một hành trình đáng mong đợi! Chúc ${name} luôn giữ được nụ cười rạng rỡ, gặp nhiều người tử tế, làm những điều mình yêu thích và có đủ dũng khí để chinh phục mọi mục tiêu. Sinh nhật thật vui nhé!`,
-        `Hôm nay là ngày cả thế giới có thêm một lý do để vui mừng – ngày ${name} xuất hiện! Chúc bạn một tuổi mới bình an, công việc thuận lợi, tình yêu đủ đầy và mỗi ngày đều có một điều nhỏ bé khiến bạn mỉm cười.`
-      ],
-      letters: [
-        `Gửi ${name} thân mến,\n\nChúc mừng sinh nhật bạn! Mong rằng tuổi mới sẽ mở ra thật nhiều cánh cửa đẹp đẽ. Những điều bạn đang ấp ủ sẽ có ngày thành hiện thực, những nỗ lực thầm lặng sẽ được đền đáp và những ngày khó khăn sẽ sớm nhường chỗ cho niềm vui.\n\nCứ sống hết mình, yêu thương bản thân và đừng quên rằng bạn luôn xứng đáng với những điều tốt đẹp nhất!\n\nChúc mừng sinh nhật!`,
-        `Gửi ${name},\n\nMột năm nữa đã đi qua, cảm ơn bạn vì vẫn luôn là chính mình – ${per.toLowerCase()}. Mong tuổi mới không chỉ có thêm những con số, mà còn có thêm trải nghiệm, những người bạn tốt và thật nhiều khoảnh khắc đáng lưu giữ.\n\nChúc bạn luôn khỏe mạnh, bình an và đủ can đảm để theo đuổi điều mình mong muốn.\n\nThương mến!`,
-        `Gửi nhân vật chính của hôm nay – ${name}!\n\nMong chiếc bánh sinh nhật năm nay sẽ ngọt ngào như những điều đang chờ bạn phía trước. Chúc bạn có một ngày thật đáng nhớ, được yêu thương, được lắng nghe và được làm mọi điều khiến trái tim mình vui vẻ.\n\nTuổi mới thật rực rỡ nhé!`
-      ]
+      headline: 'CHÚC MỪNG SINH NHẬT'
     },
 
     valentine: {
-      headlines: [
-        `HAPPY VALENTINE – GỬI NGƯỜI THƯƠNG ${name.toUpperCase()}!`,
-        `14/2: CẢM ƠN VÌ CHÚNG TA ĐÃ TÌM THẤY NHAU!`,
-        `MỘT NGÀY VALENTINE, MỘT NGÀN LỜI YÊU THƯƠNG!`
+      title: 'Valentine',
+      greeting: [
+        'những cái nắm tay và lời hứa yêu thương',
+        'một tình yêu luôn được vun đắp mỗi ngày',
+        'những buổi hẹn hò chỉ hai chúng ta biết',
+        'sự chân thành trong từng điều nhỏ bé',
+        'một hành trình yêu thương lâu dài',
+        'những kỷ niệm ngọt ngào của đôi mình',
+        'sự tin tưởng và thấu hiểu trong tình yêu',
+        'những cái ôm ấm áp giữa ngày bình thường',
+        'một tình yêu không chỉ đẹp trong ngày lễ',
+        'người khiến trái tim mình luôn có lý do để mỉm cười'
       ],
-      bodies: [
-        `Gửi ${name}, Valentine này mình không chỉ muốn tặng bạn một món quà, mà còn muốn nhắc rằng sự hiện diện của bạn khiến những ngày bình thường trở nên đặc biệt. Cảm ơn vì đã cùng mình tạo nên câu chuyện tình yêu này!`,
-        `Chúc người thương ${name} một ngày 14/2 thật ngọt ngào! Mong chúng ta luôn biết lắng nghe, bao dung và nắm tay nhau qua cả những ngày nắng đẹp lẫn những lúc giông bão.`,
-        `Hoa rồi sẽ tàn, socola rồi sẽ hết, nhưng mong tình cảm chúng ta dành cho nhau luôn được nuôi dưỡng bằng sự chân thành, quan tâm và những điều nhỏ bé mỗi ngày. Happy Valentine's Day!`
-      ],
-      letters: [
-        `Gửi ${name} yêu thương,\n\nCó thể mình không phải lúc nào cũng nói ra những lời ngọt ngào, nhưng mình luôn trân trọng từng khoảnh khắc được ở bên bạn. Từ những buổi hẹn giản dị đến những cuộc trò chuyện chẳng có hồi kết, tất cả đều trở thành một phần ký ức đẹp.\n\nMong rằng sau Valentine này, chúng ta vẫn tiếp tục chọn nhau, quan tâm nhau và cùng viết thêm thật nhiều chương mới.\n\nYêu thương!`,
-        `Gửi người mình thương – ${name},\n\nNếu được chọn một món quà ý nghĩa nhất trong ngày 14/2, mình vẫn sẽ chọn những khoảnh khắc được đồng hành cùng bạn. Cảm ơn vì đã đến, đã ở lại và khiến trái tim mình có thêm nhiều lý do để vui.\n\nMong tình yêu của chúng ta luôn có sự tin tưởng, dịu dàng và những cái ôm đúng lúc.\n\nHappy Valentine!`,
-        `Gửi ${name},\n\nMình mong tình yêu của chúng ta không chỉ đẹp trong những ngày lễ, mà còn ấm áp trong những ngày rất đỗi bình thường. Là một tin nhắn hỏi han, một bữa ăn cùng nhau hay đơn giản là sự hiện diện khi người kia cần.\n\nCảm ơn vì đã là một phần đặc biệt trong cuộc đời mình!`
-      ]
+      headline: 'HAPPY VALENTINE'
     },
 
     christmas: {
-      headlines: [
-        `MERRY CHRISTMAS ${name.toUpperCase()} – MÙA YÊU THƯƠNG AN LÀNH!`,
-        `ĐÊM NOEL ẤM ÁP – GỬI ĐẾN ${name} MỘT ĐIỀU ƯỚC!`,
-        `CHRISTMAS WISHES – MONG BÌNH AN GHÉ THĂM ${name.toUpperCase()}!`
+      title: 'Giáng Sinh',
+      greeting: [
+        'ánh đèn lung linh bên cây thông Noel',
+        'những điều ước được gửi đi trong đêm Giáng Sinh',
+        'một mùa đông có thật nhiều hơi ấm',
+        'tiếng chuông Noel và những nụ cười sum vầy',
+        'những món quà nhỏ chứa đầy yêu thương',
+        'một đêm 24/12 bình yên bên người thân',
+        'những khoảnh khắc quây quần trong mùa lễ hội',
+        'một mùa Giáng Sinh không còn khoảng cách',
+        'những điều tốt đẹp đang chờ đón trong năm mới',
+        'phép màu của sự quan tâm và sẻ chia'
       ],
-      bodies: [
-        `Merry Christmas, ${name}! Chúc bạn một mùa Giáng Sinh an lành, có những buổi tối ấm áp bên gia đình, những cuộc trò chuyện vui vẻ cùng bạn bè và thật nhiều khoảnh khắc đáng nhớ. Mong mọi điều ước đẹp đẽ của bạn đều có cơ hội thành hiện thực!`,
-        `Giữa ánh đèn lung linh và không khí rộn ràng của đêm Noel, gửi đến ${name} lời chúc bình an và hạnh phúc. Mong bạn luôn có người để sẻ chia, có nơi để trở về và có thật nhiều lý do để mỉm cười!`,
-        `Chúc ${name} một Giáng Sinh ngập tràn tiếng chuông, quà tặng và những cái ôm ấm áp. Mong mùa đông năm nay không chỉ có hơi ấm từ những chiếc khăn len mà còn có tình yêu thương từ những người luôn nghĩ về bạn.`
-      ],
-      letters: [
-        `Gửi ${name} thân mến,\n\nMerry Christmas! Trong mùa lễ hội lung linh này, mình muốn gửi đến bạn một điều ước thật giản dị: mong bạn luôn khỏe mạnh, bình an và không bao giờ thiếu đi tình yêu thương.\n\nHy vọng những áp lực của năm cũ sẽ nhẹ nhàng khép lại, nhường chỗ cho những khởi đầu mới đầy hy vọng. Dù ở gần hay xa, mong bạn luôn cảm nhận được rằng mình được trân trọng.\n\nChúc bạn một mùa Noel ấm áp!`,
-        `Gửi ${name},\n\nNoel lại về, mang theo ánh đèn, những giai điệu quen thuộc và cảm giác muốn được ở gần những người mình yêu quý. Mình mong bạn có một mùa Giáng Sinh thật trọn vẹn, được nghỉ ngơi sau những ngày bận rộn và tận hưởng từng khoảnh khắc bên người thân.\n\nMong điều ước dưới cây thông của bạn sẽ sớm thành hiện thực!\n\nMerry Christmas!`,
-        `Gửi ${name}!\n\nNếu có thể gửi một món quà vô hình trong đêm Noel, mình sẽ gửi bạn thật nhiều bình yên. Bình yên trong công việc, trong những mối quan hệ và cả trong chính trái tim mình.\n\nCảm ơn bạn vì đã là một phần đẹp đẽ của năm nay. Chúc bạn đón Giáng Sinh với nụ cười thật tươi và bước sang năm mới với nhiều hy vọng!`
-      ]
+      headline: 'MERRY CHRISTMAS'
     },
 
     tet: {
-      headlines: [
-        `CHÚC MỪNG NĂM MỚI – AN KHANG THỊNH VƯỢNG ${name.toUpperCase()}!`,
-        `XUÂN SANG GÕ CỬA – VẠN SỰ NHƯ Ý!`,
-        `TẾT ĐOÀN VIÊN – GỬI TRỌN LỘC XUÂN ĐẾN ${name.toUpperCase()}!`
+      title: 'Tết Nguyên Đán',
+      greeting: [
+        'một năm mới an khang và thịnh vượng',
+        'những phong bao lì xì may mắn đầu xuân',
+        'bữa cơm đoàn viên bên gia đình',
+        'một năm công việc hanh thông, học tập tiến bộ',
+        'những chuyến du xuân ngập tràn niềm vui',
+        'sức khỏe và bình an cho cả gia đình',
+        'tài lộc và những cơ hội mới',
+        'một mùa xuân đủ đầy tiếng cười',
+        'những dự định mới được khởi đầu thuận lợi',
+        'một năm vạn sự như ý và tràn đầy hy vọng'
       ],
-      bodies: [
-        `Nhân dịp năm mới, kính chúc ${name} và gia đình dồi dào sức khỏe, bình an, tài lộc đủ đầy và vạn sự hanh thông. Mong năm mới mang đến nhiều cơ hội tốt, những thành công mới và thật nhiều bữa cơm sum họp ấm áp!`,
-        `Xuân mới đã về! Chúc ${name} một năm làm ăn phát đạt, học tập tiến bộ, công việc thuận lợi và mọi dự định đều khởi đầu suôn sẻ. Chúc gia đình luôn hòa thuận, tiếng cười luôn đầy nhà và may mắn gõ cửa mỗi ngày!`,
-        `Tạm biệt năm cũ với những điều đã qua, chào đón năm mới với nhiều hy vọng. Chúc ${name} luôn vững vàng, gặp quý nhân, đón tài lộc và có một năm mới bình an, đủ đầy cả vật chất lẫn tinh thần!`
-      ],
-      letters: [
-        `Gửi ${name} và gia đình,\n\nMột mùa xuân mới lại đến, mình xin gửi lời chúc tốt đẹp nhất đến bạn và những người thân yêu. Chúc cả nhà luôn mạnh khỏe, bình an, trên dưới thuận hòa và có thật nhiều dịp sum vầy.\n\nMong năm mới sẽ mở ra những hành trình thuận lợi, công việc hanh thông, học tập tiến bộ và mọi điều mong cầu đều dần trở thành hiện thực.\n\nChúc mừng năm mới – An khang thịnh vượng!`,
-        `Gửi ${name},\n\nNăm cũ có thể đã mang đến nhiều thử thách, nhưng cũng để lại những bài học và kỷ niệm đáng quý. Bước sang năm mới, mong bạn giữ lại những điều khiến mình trưởng thành, buông bỏ những muộn phiền và đón nhận thật nhiều cơ hội tốt đẹp.\n\nChúc bạn một năm mới phát tài, phát lộc, vạn sự như ý và luôn có gia đình bên cạnh!\n\nMừng xuân mới!`,
-        `Gửi ${name} thân mến,\n\nTết là dịp để trở về, để hỏi han và để trân trọng những người luôn ở bên ta. Mong năm nay bạn có thật nhiều bữa cơm đoàn viên, những chuyến du xuân vui vẻ và những ngày tháng sống đúng với điều mình mong muốn.\n\nChúc bạn và gia đình một năm mới sức khỏe, hạnh phúc và bình an!`
-      ]
+      headline: 'CHÚC MỪNG NĂM MỚI'
     },
 
     womensday2010: {
-      headlines: [
-        `20/10 – TÔN VINH NGƯỜI PHỤ NỮ TUYỆT VỜI ${name.toUpperCase()}!`,
-        `GỬI NGÀN HOA VÀ LỜI TRI ÂN ĐẾN ${name.toUpperCase()}!`,
-        `HAPPY VIETNAMESE WOMEN'S DAY – BẠN XỨNG ĐÁNG ĐƯỢC YÊU THƯƠNG!`
+      title: 'Ngày Phụ nữ Việt Nam 20/10',
+      greeting: [
+        'vẻ đẹp và bản lĩnh của người phụ nữ Việt Nam',
+        'những nỗ lực xứng đáng được trân trọng',
+        'sự tự tin và độc lập trên hành trình riêng',
+        'những bó hoa cùng lời cảm ơn chân thành',
+        'một cuộc sống luôn được yêu thương và nâng niu',
+        'những thành tựu do chính bạn tạo nên',
+        'sự dịu dàng nhưng cũng đầy mạnh mẽ',
+        'những ước mơ xứng đáng được theo đuổi',
+        'mỗi ngày đều được trân trọng như ngày 20/10',
+        'hạnh phúc đến từ việc được sống là chính mình'
       ],
-      bodies: [
-        `Nhân ngày Phụ nữ Việt Nam 20/10, chúc ${name} luôn xinh đẹp theo cách riêng, tự tin theo đuổi ước mơ và thành công trên con đường mình chọn. Mong bạn không chỉ được nhận hoa hôm nay mà còn được yêu thương, tôn trọng mỗi ngày!`,
-        `Chúc ${name} một ngày 20/10 thật rạng rỡ! Cảm ơn bạn vì sự tận tâm, bản lĩnh và những điều tốt đẹp bạn mang đến cho mọi người. Mong mọi nỗ lực của bạn đều được ghi nhận và mọi mong ước đều có ngày nở hoa!`,
-        `Gửi đến ${name} những lời chúc dịu dàng nhất trong ngày 20/10. Chúc bạn luôn có sức khỏe, niềm vui, sự tự tin và đủ thời gian để chăm sóc chính mình. Hãy luôn nhớ rằng bạn xứng đáng với những điều tuyệt vời!`
-      ],
-      letters: [
-        `Gửi ${name},\n\nNhân ngày 20/10, mình muốn dành tặng bạn lời cảm ơn chân thành vì những điều tốt đẹp bạn đã mang đến. Mong bạn luôn được sống là chính mình, được lắng nghe, được tôn trọng và được theo đuổi những ước mơ riêng.\n\nĐừng chỉ rạng rỡ trong hôm nay, hãy luôn dành cho bản thân sự dịu dàng và yêu thương mà bạn xứng đáng nhận được.\n\nChúc bạn ngày 20/10 hạnh phúc!`,
-        `Gửi người phụ nữ tuyệt vời – ${name},\n\nMỗi người phụ nữ đều có vẻ đẹp và sức mạnh riêng. Với mình, điều đáng quý ở bạn chính là sự ${per.toLowerCase()} cùng những nỗ lực không phải lúc nào cũng được nhìn thấy.\n\nChúc bạn luôn tự tin, độc lập, hạnh phúc và gặp thật nhiều người trân trọng giá trị của mình.\n\nThân mến!`,
-        `Gửi ${name} thân mến,\n\nMột bó hoa có thể làm ngày hôm nay thêm tươi đẹp, nhưng mình mong bạn còn nhận được nhiều hơn thế: sự quan tâm chân thành, những cơ hội phát triển và những khoảnh khắc được nghỉ ngơi đúng nghĩa.\n\nChúc bạn luôn khỏe mạnh, vui vẻ và tỏa sáng theo cách riêng của mình!`
-      ]
+      headline: 'CHÚC MỪNG NGÀY 20/10'
     },
 
     womensday83: {
-      headlines: [
-        `HAPPY 8/3 – GỬI NGƯỜI PHỤ NỮ RẠNG RỠ ${name.toUpperCase()}!`,
-        `THÁNG BA YÊU THƯƠNG – BẠN LÀ ĐIỀU ĐẸP ĐẼ!`,
-        `8/3: MONG BẠN LUÔN ĐƯỢC TRÂN TRỌNG VÀ NÂNG NIU!`
+      title: 'Ngày Quốc tế Phụ nữ 8/3',
+      greeting: [
+        'những đóa hoa tươi thắm dành cho bạn',
+        'sự tự tin và vẻ đẹp theo cách riêng',
+        'những cơ hội mới để tỏa sáng',
+        'một ngày ngập tràn lời chúc và bất ngờ',
+        'sự yêu thương không chỉ gói gọn trong ngày 8/3',
+        'những ước mơ đang chờ được chinh phục',
+        'một trái tim mạnh mẽ và tâm hồn bình yên',
+        'sự trân trọng dành cho mọi nỗ lực của bạn',
+        'những niềm vui giản dị trong cuộc sống',
+        'một hành trình luôn rạng rỡ và hạnh phúc'
       ],
-      bodies: [
-        `Nhân ngày Quốc tế Phụ nữ 8/3, chúc ${name} luôn tự tin, hạnh phúc và tỏa sáng trên hành trình của riêng mình. Mong bạn có một ngày ngập tràn hoa tươi, những lời yêu thương và những điều bất ngờ dễ thương!`,
-        `Chúc ${name} ngày 8/3 thật nhiều niềm vui! Mong bạn luôn giữ được sự mạnh mẽ để theo đuổi ước mơ, sự dịu dàng để yêu thương và sự tự tin để trở thành phiên bản mà mình mong muốn.`,
-        `Ngày 8/3 là dịp để nhắc bạn rằng sự hiện diện của bạn rất đáng quý. Chúc ${name} luôn được quan tâm, được tôn trọng, có thật nhiều cơ hội và không bao giờ quên yêu thương chính mình!`
-      ],
-      letters: [
-        `Gửi ${name},\n\nChúc bạn một ngày Quốc tế Phụ nữ 8/3 thật rạng rỡ. Mong mỗi ngày của bạn đều có một lý do để vui, một người để sẻ chia và một mục tiêu khiến bạn hào hứng thức dậy.\n\nHãy luôn tự tin với lựa chọn của mình, trân trọng những gì mình đã làm được và dành thời gian chăm sóc bản thân nhé!\n\nChúc mừng ngày 8/3!`,
-        `Gửi ${name} thân mến,\n\nMong rằng hôm nay bạn nhận được thật nhiều hoa và lời chúc, nhưng hơn hết là cảm nhận được sự trân trọng chân thành. Bạn không cần phải hoàn hảo để xứng đáng được yêu thương.\n\nChúc bạn luôn có đủ bản lĩnh để tiến về phía trước và đủ bình yên để tận hưởng những điều giản dị.\n\nThương mến!`,
-        `Gửi người đặc biệt – ${name},\n\nNhân ngày 8/3, mình muốn gửi đến bạn lời chúc về một cuộc sống nhiều lựa chọn, nhiều cơ hội và nhiều niềm vui. Mong bạn luôn được là chính mình, được theo đuổi đam mê và được yêu thương theo cách bạn mong muốn.\n\nChúc bạn một ngày thật ngọt ngào!`
-      ]
+      headline: 'HAPPY WOMEN’S DAY 8/3'
     },
 
     teachersday2011: {
-      headlines: [
-        `20/11 – TRI ÂN NGƯỜI GIEO MẦM TRI THỨC!`,
-        `KÍNH CHÚC THẦY/CÔ ${name.toUpperCase()} LUÔN MẠNH KHỎE VÀ HẠNH PHÚC!`,
-        `NGƯỜI LÁI ĐÒ – NGƯỜI THẮP SÁNG NHỮNG ƯỚC MƠ!`
+      title: 'Ngày Nhà giáo Việt Nam 20/11',
+      greeting: [
+        'những bài giảng và tri thức quý báu',
+        'công lao của người lái đò thầm lặng',
+        'sự tận tâm trong sự nghiệp trồng người',
+        'những thế hệ học trò luôn ghi nhớ công ơn',
+        'ngọn lửa nhiệt huyết với nghề giáo',
+        'những bài học làm người theo ta suốt cuộc đời',
+        'sự kiên nhẫn và bao dung dành cho học trò',
+        'những mùa phấn trắng đầy kỷ niệm',
+        'niềm vui khi chứng kiến học trò trưởng thành',
+        'lòng biết ơn dành cho người truyền cảm hứng'
       ],
-      bodies: [
-        `Nhân ngày Nhà giáo Việt Nam 20/11, chúng em xin kính chúc Thầy/Cô ${name} thật nhiều sức khỏe, niềm vui và luôn giữ vững nhiệt huyết với sự nghiệp trồng người. Cảm ơn Thầy/Cô vì những bài học và sự tận tâm đã dìu dắt bao thế hệ học trò!`,
-        `Kính chúc Thầy/Cô ${name} một ngày 20/11 thật ý nghĩa. Mong Thầy/Cô luôn mạnh khỏe, hạnh phúc bên gia đình và tiếp tục truyền cảm hứng, chắp cánh cho nhiều thế hệ học sinh trên hành trình chinh phục tri thức!`,
-        `Có những bài học không chỉ nằm trên trang sách mà còn theo chúng em suốt cuộc đời. Nhân ngày 20/11, kính chúc Thầy/Cô ${name} luôn bình an, thành công và nhận được thật nhiều yêu thương từ các thế hệ học trò!`
-      ],
-      letters: [
-        `Kính gửi Thầy/Cô ${name},\n\nNhân ngày Nhà giáo Việt Nam 20/11, chúng em xin gửi đến Thầy/Cô lòng biết ơn chân thành nhất. Cảm ơn Thầy/Cô đã tận tụy truyền đạt kiến thức, kiên nhẫn chỉ bảo và luôn động viên chúng em trong những lúc khó khăn.\n\nNhững bài học hôm nay sẽ trở thành hành trang quý giá trên con đường trưởng thành của chúng em.\n\nKính chúc Thầy/Cô thật nhiều sức khỏe, niềm vui và hạnh phúc!`,
-        `Kính gửi Thầy/Cô,\n\nThời gian có thể trôi qua, những tiết học rồi sẽ trở thành ký ức, nhưng sự tận tâm và những lời dạy của Thầy/Cô sẽ luôn được chúng em ghi nhớ.\n\nMong Thầy/Cô luôn giữ được ngọn lửa yêu nghề, có thật nhiều học trò chăm ngoan và gặt hái thêm nhiều thành tựu trong sự nghiệp giáo dục.\n\nChúng em xin chân thành tri ân!`,
-        `Kính gửi Thầy/Cô ${name},\n\nCó lẽ lời cảm ơn đôi khi chưa đủ để diễn tả những điều Thầy/Cô đã dành cho chúng em. Cảm ơn vì đã không chỉ dạy kiến thức mà còn dạy chúng em cách sống, cách cố gắng và cách tin vào bản thân.\n\nKính chúc Thầy/Cô một ngày 20/11 ấm áp, nhiều niềm vui và luôn được trân trọng!`
-      ]
+      headline: 'TRI ÂN NGÀY NHÀ GIÁO VIỆT NAM'
     },
 
     anniversary: {
-      headlines: [
-        `CHÚC MỪNG CỘT MỐC YÊU THƯƠNG CỦA CHÚNG TA!`,
-        `THÊM MỘT NĂM BÊN NHAU – THÊM NGÀN KỶ NIỆM!`,
-        `OUR STORY CONTINUES – CẢM ƠN VÌ ĐÃ CHỌN NHAU!`
+      title: 'Ngày kỷ niệm tình yêu',
+      greeting: [
+        'ngày đầu tiên hai chúng ta gặp nhau',
+        'những cột mốc đáng nhớ của đôi mình',
+        'những chuyến đi và cuộc hẹn không thể quên',
+        'những lần cùng nhau vượt qua thử thách',
+        'sự lựa chọn đồng hành qua từng năm tháng',
+        'những lời hứa vẫn luôn được trân trọng',
+        'từng khoảnh khắc bình dị bên nhau',
+        'một tình yêu ngày càng trưởng thành',
+        'những trang ký ức chỉ hai chúng ta hiểu',
+        'hành trình còn dài phía trước của đôi mình'
       ],
-      bodies: [
-        `Chúc mừng ngày kỷ niệm của chúng ta! Cảm ơn ${name} đã cùng mình đi qua những ngày vui, những lúc giận hờn và cả những thử thách. Mong hành trình phía trước vẫn luôn có hai chúng ta đồng hành, thấu hiểu và cùng trưởng thành.`,
-        `Một cột mốc nữa được viết vào câu chuyện của hai người. Chúc chúng ta luôn giữ được sự chân thành, biết lắng nghe và không ngừng tạo nên những kỷ niệm mới. Cảm ơn ${name} vì vẫn ở đây!`,
-        `Từ ngày đầu gặp gỡ đến hôm nay, mỗi khoảnh khắc bên nhau đều góp thành một câu chuyện rất riêng. Mong tình yêu của chúng ta luôn bền bỉ, dịu dàng và đủ bao dung để cùng nhau đi thật xa.`
-      ],
-      letters: [
-        `Gửi ${name} yêu thương,\n\nNhìn lại chặng đường đã qua, mình biết ơn vì chúng ta đã cùng nhau tạo nên thật nhiều kỷ niệm. Có những ngày rực rỡ, cũng có những lúc không dễ dàng, nhưng điều quý giá là chúng ta vẫn học cách lắng nghe và chọn đồng hành.\n\nMong rằng những cột mốc tiếp theo sẽ tiếp tục có hai chúng ta, cùng trưởng thành và cùng viết nên câu chuyện đẹp hơn.\n\nCảm ơn vì đã ở bên nhau!`,
-        `Gửi người đồng hành của mình,\n\nKỷ niệm hôm nay không chỉ đánh dấu thời gian, mà còn nhắc mình nhớ về những điều chúng ta đã cùng xây dựng: sự tin tưởng, những tiếng cười và cả những lần nắm tay nhau vượt qua khó khăn.\n\nMong chúng ta luôn dành cho nhau sự quan tâm và kiên nhẫn, kể cả trong những ngày bình thường nhất.\n\nThương bạn!`,
-        `Gửi ${name},\n\nMình không biết phía trước sẽ có bao nhiêu mùa đi qua, nhưng mình mong chúng ta vẫn giữ được sự háo hức như những ngày đầu. Cảm ơn vì những điều giản dị bạn đã làm, vì đã lắng nghe và vì đã cùng mình biến những ngày bình thường thành ký ức đáng nhớ.\n\nChúc mừng ngày của chúng ta!`
-      ]
+      headline: 'HAPPY ANNIVERSARY'
     },
 
     graduation: {
-      headlines: [
-        `CHÚC MỪNG TÂN CỬ NHÂN ${name.toUpperCase()} – BẠN ĐÃ LÀM ĐƯỢC!`,
-        `THE NEXT CHAPTER BEGINS – TỰ HÀO VỀ BẠN!`,
-        `MỘT CHẶNG ĐƯỜNG KHÉP LẠI, ƯỚC MƠ MỚI MỞ RA!`
+      title: 'Lễ tốt nghiệp',
+      greeting: [
+        'tấm bằng tốt nghiệp sau nhiều năm nỗ lực',
+        'những đêm thức khuya ôn thi và chạy deadline',
+        'khoảnh khắc tung mũ tốt nghiệp đầy tự hào',
+        'cánh cửa nghề nghiệp đang rộng mở',
+        'những thử thách đã giúp bạn trưởng thành',
+        'một chương thanh xuân khép lại thật đẹp',
+        'hành trình mới với nhiều cơ hội phía trước',
+        'thành quả xứng đáng sau bao cố gắng',
+        'những người đã đồng hành cùng bạn trên giảng đường',
+        'ước mơ nghề nghiệp đang dần thành hiện thực'
       ],
-      bodies: [
-        `Chúc mừng ${name} đã hoàn thành chặng đường học tập đáng tự hào! Những ngày ôn thi, những lần chạy deadline và mọi nỗ lực thầm lặng cuối cùng đã có quả ngọt. Chúc bạn vững tin bước vào hành trình mới và sớm chạm đến công việc mơ ước!`,
-        `Tấm bằng hôm nay là minh chứng cho sự kiên trì và cố gắng của bạn. Chúc ${name} luôn giữ tinh thần ham học hỏi, gặp được những người đồng hành tốt và biến kiến thức thành những thành tựu đáng tự hào trong tương lai!`,
-        `Tốt nghiệp không phải dấu chấm hết, mà là cánh cửa mở ra nhiều cơ hội mới. Chúc ${name} đủ tự tin để thử sức, đủ bản lĩnh để vượt qua thử thách và đủ kiên trì để xây dựng con đường riêng của mình!`
-      ],
-      letters: [
-        `Gửi ${name},\n\nChúc mừng bạn đã chạm đến cột mốc tốt nghiệp! Đằng sau khoảnh khắc nhận bằng là biết bao ngày nỗ lực, những buổi học dài, những kỳ thi căng thẳng và cả những lần tưởng chừng muốn bỏ cuộc.\n\nBạn đã làm được, và bạn có quyền tự hào về hành trình ấy. Mong chặng đường tiếp theo sẽ mở ra nhiều cơ hội, những người đồng nghiệp tốt và công việc khiến bạn cảm thấy có ý nghĩa.\n\nTự tin tiến về phía trước nhé!`,
-        `Gửi tân cử nhân ${name},\n\nHôm nay là ngày để nhìn lại và tự hào. Không phải ai cũng nhìn thấy những cố gắng phía sau thành quả này, nhưng chính bạn hiểu mình đã đi xa đến thế nào.\n\nHãy mang theo kiến thức, trải nghiệm và lòng can đảm để bước vào thế giới rộng lớn ngoài giảng đường. Chúc bạn thành công trên hành trình mới!\n\nChúc mừng tốt nghiệp!`,
-        `Gửi ${name},\n\nMột chương thanh xuân khép lại với tấm bằng trên tay và thật nhiều ký ức trong tim. Mong bạn không ngại bắt đầu từ những bước nhỏ, không sợ sai và luôn giữ sự tò mò để tiếp tục học hỏi.\n\nTương lai không cần phải hoàn hảo ngay từ đầu; chỉ cần bạn kiên trì tiến về phía trước.\n\nTự hào về bạn!`
-      ]
+      headline: 'CHÚC MỪNG TỐT NGHIỆP'
     },
 
     parents: {
-      headlines: [
-        `GỬI BA MẸ ${name.toUpperCase()} – LỜI TRI ÂN TỪ TRÁI TIM!`,
-        `VU LAN BÁO HIẾU – MONG BA MẸ LUÔN BÌNH AN!`,
-        `MÓN QUÀ NHỎ, LÒNG BIẾT ƠN LỚN DÀNH CHO BA MẸ!`
+      title: 'Vu Lan và tri ân Cha Mẹ',
+      greeting: [
+        'những hy sinh thầm lặng của Ba Mẹ',
+        'bữa cơm gia đình và mái nhà thân thuộc',
+        'sức khỏe và sự bình an của đấng sinh thành',
+        'những lời yêu thương đôi khi chưa kịp nói',
+        'tình yêu vô điều kiện của Ba Mẹ',
+        'những tháng ngày được ở bên gia đình',
+        'công ơn dưỡng dục không gì đong đếm được',
+        'những cái ôm và lời hỏi han giản dị',
+        'một mùa Vu Lan đầy lòng biết ơn',
+        'mong Ba Mẹ luôn khỏe mạnh và an vui'
       ],
-      bodies: [
-        `Nhân mùa Vu Lan, con kính chúc Ba Mẹ ${name} luôn mạnh khỏe, sống vui và an yên bên con cháu. Cảm ơn Ba Mẹ vì những hy sinh thầm lặng, những bữa cơm chờ cửa và tình yêu thương chưa bao giờ vơi cạn. Mong con có thêm nhiều thời gian để chăm sóc và ở bên Ba Mẹ!`,
-        `Điều con mong nhất không phải điều gì lớn lao, mà là mỗi ngày đều thấy Ba Mẹ khỏe mạnh, vui vẻ và không phải lo nghĩ nhiều. Chúc Ba Mẹ ${name} luôn bình an, giữ gìn sức khỏe và có thật nhiều khoảnh khắc sum vầy bên gia đình!`,
-        `Nhân dịp Vu Lan, con muốn gửi lời cảm ơn đến Ba Mẹ vì đã luôn là điểm tựa vững chắc. Chúc Ba Mẹ nhiều sức khỏe, tinh thần thư thái và mỗi ngày đều ngập tràn tiếng cười của con cháu!`
-      ],
-      letters: [
-        `Ba Mẹ kính yêu,\n\nCó những lời yêu thương con vẫn thường ngại nói thành lời. Hôm nay, con muốn cảm ơn Ba Mẹ vì đã dành cả thanh xuân để chăm lo, dạy dỗ và luôn âm thầm đứng phía sau con.\n\nCon mong Ba Mẹ luôn khỏe mạnh, ăn ngon, ngủ ngon và sống thật vui. Con sẽ cố gắng dành nhiều thời gian hơn để ở bên, quan tâm và chăm sóc Ba Mẹ.\n\nCon thương Ba Mẹ rất nhiều!`,
-        `Gửi Ba Mẹ,\n\nMỗi khi nghĩ về gia đình, con luôn nhớ đến những điều giản dị: bữa cơm nhà, lời hỏi han và cảm giác bình yên khi được trở về. Cảm ơn Ba Mẹ đã cho con một nơi để thuộc về và một tình yêu không điều kiện.\n\nMong Ba Mẹ luôn mạnh khỏe, an vui và đừng quá lo lắng cho con. Con sẽ luôn cố gắng sống thật tốt!\n\nCon yêu Ba Mẹ!`,
-        `Ba Mẹ thân yêu,\n\nCon biết rằng không món quà nào có thể đong đếm hết những hy sinh của Ba Mẹ. Nhưng con hy vọng chiếc hộp kỷ niệm này sẽ thay con lưu giữ những lời muốn nói: con biết ơn, con trân trọng và con thương Ba Mẹ rất nhiều.\n\nChúc Ba Mẹ luôn bình an, khỏe mạnh và có thật nhiều ngày tháng hạnh phúc bên gia đình!`
-      ]
+      headline: 'MÙA VU LAN BÁO HIẾU'
     }
   };
 
-  // Chọn thư viện theo dịp; dịp chưa có thư viện sẽ dùng nội dung mặc định của preset
-  const library = wishLibrary[occasionId];
+  const occasion = occasions[occasionId] || {
+    title: preset.name,
+    greeting: [
+      'những kỷ niệm đáng nhớ',
+      'những điều tốt đẹp đang chờ phía trước',
+      'sự quan tâm và yêu thương',
+      'những khoảnh khắc thật ý nghĩa',
+      'một hành trình mới đầy hy vọng',
+      'những niềm vui giản dị',
+      'sự bình an và hạnh phúc',
+      'những người luôn đồng hành bên bạn',
+      'những ước mơ đang chờ thực hiện',
+      'một ngày thật đáng nhớ'
+    ],
+    headline: preset.name.toUpperCase()
+  };
 
   if (btn) {
     btn.disabled = true;
-    btn.innerHTML = '<span>⏳ Đang chọn lời chúc phù hợp với dịp...</span>';
+    btn.innerHTML = '<span>⏳ Đang sáng tạo lời chúc...</span>';
   }
 
   setTimeout(() => {
-    const pick = (items) => items[Math.floor(Math.random() * items.length)];
+    // Trộn ngẫu nhiên để mỗi lần bấm có thể chọn một kiểu khác
+    const styleIndex = Math.floor(Math.random() * 10);
+    const style = styles[styleIndex];
+    const eventDetail = occasion.greeting[styleIndex];
 
-    let newHeadline;
-    let newBody;
-    let newLetter;
+    const relationshipLine = rel.includes('Thầy') || rel.includes('Cô')
+      ? 'người thầy, người cô đáng kính'
+      : rel.includes('Cha Mẹ')
+        ? 'người thân yêu trong gia đình'
+        : rel.includes('Bạn thân')
+          ? 'người bạn luôn đáng quý'
+          : rel.includes('Đồng nghiệp')
+            ? 'người đồng hành đáng trân trọng'
+            : 'người đặc biệt trong lòng mình';
 
-    if (library) {
-      newHeadline = pick(library.headlines);
-      newBody = pick(library.bodies);
-      newLetter = pick(library.letters);
-    } else {
-      // Dự phòng cho dịp mới được thêm vào hệ thống
-      newHeadline = `${preset.name.toUpperCase()} – GỬI RIÊNG ${name.toUpperCase()}!`;
-      newBody = `${preset.defaultNewsBody} Mong ${name} luôn có thật nhiều niềm vui, bình an và những điều tốt đẹp trong dịp ${preset.name}.`;
-      newLetter = `Gửi ${name} thân mến,\n\n${preset.defaultLetter}\n\nMong bạn luôn được yêu thương, trân trọng và có thật nhiều kỷ niệm đẹp trong dịp ${preset.name} này.\n\nThân mến!`;
-    }
+    const styleOpenings = [
+      `Có những điều đẹp đẽ không cần phải nói quá nhiều. Hôm nay, mình muốn dành cho ${name} lời chúc về ${eventDetail}.`,
+      `Nếu được gửi đến ${name} một món quà tinh thần, mình sẽ chọn ${eventDetail}.`,
+      `Nói thật nhé ${name}, hôm nay là dịp tuyệt vời để chúng ta cùng vui vì ${eventDetail}!`,
+      `Mong rằng giữa những bộn bề thường ngày, ${name} vẫn có thể cảm nhận được vẻ đẹp của ${eventDetail}.`,
+      `Mỗi hành trình đều cần một lời động viên. Hôm nay, lời chúc dành cho ${name} chính là ${eventDetail}.`,
+      `Nhìn lại những khoảnh khắc đã qua, mình càng trân trọng ${eventDetail}.`,
+      `Một lời chúc ngắn dành cho ${name}: hãy luôn trân trọng ${eventDetail}!`,
+      `Hãy tưởng tượng một khung cảnh thật đẹp: ${eventDetail}. Đó cũng là điều mình mong sẽ đến với ${name}.`,
+      `Nhân dịp ${occasion.title}, mình xin gửi đến ${name} lời chúc chân thành nhất về ${eventDetail}.`,
+      `Nếu được ngồi cạnh ${name} lúc này, mình chỉ muốn thủ thỉ rằng ${eventDetail} thật đáng quý.`
+    ];
 
-    // Cá nhân hóa thêm theo khảo sát người nhận
-    const personalLine = per
-      ? `\n\nMình luôn trân trọng nét tính cách ${per.toLowerCase()} của bạn.`
-      : '';
+    const styleClosings = [
+      'Mong những điều đẹp đẽ ấy sẽ ở lại thật lâu trong cuộc sống của bạn.',
+      'Chúc bạn luôn có đủ yêu thương để sẻ chia và đủ bình yên để mỉm cười.',
+      'Và nhớ nhé, hôm nay hãy vui hết mình, đừng quên tận hưởng ngày đặc biệt này!',
+      'Mong mọi điều đến với bạn đều nhẹ nhàng, ấm áp và chân thành.',
+      'Hãy cứ tin vào bản thân, bởi những điều tuyệt vời vẫn đang chờ phía trước.',
+      'Cảm ơn vì đã tạo nên những ký ức mà chúng ta luôn muốn giữ gìn.',
+      'Chỉ vậy thôi, nhưng đó là tất cả những điều tốt đẹp mình muốn gửi đến bạn.',
+      'Mong cuộc sống sẽ dành tặng bạn nhiều khoảnh khắc đẹp hơn cả những gì bạn tưởng tượng.',
+      'Xin gửi đến bạn sự trân trọng và những lời chúc tốt đẹp nhất.',
+      'Hy vọng bạn sẽ luôn cảm nhận được mình được yêu thương và quan tâm.'
+    ];
 
-    const emotionLine = emotion
-      ? ` Điều mình muốn gửi gắm nhất lần này là ${emotion.toLowerCase()}.`
-      : '';
+    const headlineStyles = [
+      `${occasion.headline} – GỬI RIÊNG ${name.toUpperCase()}!`,
+      `${name.toUpperCase()} ƠI, CHÚC BẠN ${occasion.title.toUpperCase()} THẬT HẠNH PHÚC!`,
+      `MỘT LỜI CHÚC ĐẶC BIỆT DÀNH CHO ${name.toUpperCase()}!`,
+      `${occasion.title.toUpperCase()} – GỬI TRỌN YÊU THƯƠNG!`,
+      `ĐIỀU ƯỚC ĐẸP ĐẼ DÀNH CHO ${name.toUpperCase()}!`,
+      `LƯU GIỮ KHOẢNH KHẮC ${occasion.title.toUpperCase()} ĐÁNG NHỚ!`,
+      `GỬI ${name.toUpperCase()}: MONG BẠN LUÔN RẠNG RỠ!`,
+      `${occasion.headline} – MỘT NGÀY THẬT ĐÁNG NHỚ!`,
+      `TRÂN TRỌNG ${name.toUpperCase()} TRONG DỊP ${occasion.title.toUpperCase()}!`,
+      `MỘT CHƯƠNG MỚI ĐẦY YÊU THƯƠNG DÀNH CHO ${name.toUpperCase()}!`
+    ];
 
-    const weatherLine = weather
-      ? ` Dù thời tiết nơi bạn đang ở là ${weather.toLowerCase()}, mong lòng bạn vẫn luôn ấm áp và dễ chịu.`
-      : '';
+    const newHeadline = headlineStyles[styleIndex];
 
-    newBody += emotionLine + weatherLine;
+    const newBody =
+      styleOpenings[styleIndex] +
+      ` Mình luôn trân trọng bạn – ${relationshipLine}, với nét tính cách ${personality.toLowerCase()}.` +
+      ` Điều mình muốn gửi gắm là ${emotion.toLowerCase()}.` +
+      (weather ? ` Dù ngoài kia là ${weather.toLowerCase()}, mong lòng bạn vẫn luôn ấm áp.` : '') +
+      ` ${styleClosings[styleIndex]}`;
 
-    // Chỉ thêm câu cá nhân hóa vào thư nếu thư chưa có nội dung tương tự
-    newLetter += personalLine;
+    const letterOpening = [
+      `Gửi ${name} thân mến,\n\nMình muốn bắt đầu lá thư này bằng một điều giản dị:`,
+      `Gửi ${name} yêu quý,\n\nCó lẽ hôm nay là dịp thích hợp để mình nói ra những điều vẫn luôn trân trọng:`,
+      `Này ${name}!\n\nHôm nay mình có một lời nhắn đặc biệt dành cho bạn:`,
+      `Gửi ${name},\n\nMình mong bạn sẽ dành một chút thời gian để đọc những dòng này:`,
+      `Gửi ${name} thân mến,\n\nTrên mỗi hành trình, chúng ta đều cần những lời động viên chân thành:`,
+      `Gửi ${name},\n\nCó những ký ức càng nghĩ lại càng thấy quý giá:`,
+      `Gửi ${name},\n\nMình chỉ muốn gửi bạn vài dòng thật ngắn gọn:`,
+      `Gửi ${name}!\n\nHãy cùng tưởng tượng một khoảnh khắc thật đẹp:`,
+      `Kính gửi ${name},\n\nNhân dịp ${occasion.title}, mình xin gửi lời chúc chân thành:`,
+      `Gửi ${name} thương mến,\n\nNếu có một điều mình muốn bạn nhớ hôm nay, đó là:`
+    ];
+
+    const newLetter =
+      letterOpening[styleIndex] +
+      `\n\n${eventDetail.charAt(0).toUpperCase() + eventDetail.slice(1)}.` +
+      `\n\nMình biết bạn là người ${personality.toLowerCase()}, và mình thật sự trân trọng điều đó. ${emotion} là cảm xúc mình muốn gửi đến bạn trong dịp đặc biệt này.` +
+      `\n\n${styleClosings[styleIndex]}` +
+      `\n\nThân mến!`;
 
     const titleInput = document.getElementById('inputNewsTitle');
     const bodyInput = document.getElementById('inputNewsBody');
@@ -5643,11 +5709,12 @@ function generateAiWishes() {
     }
 
     showToast(
-      `Đã tạo lời chúc ${preset.name} dành riêng cho ${name}!`,
+      `Đã tạo lời chúc kiểu "${style}" cho dịp ${occasion.title}!`,
       '✨'
     );
   }, 450);
 }
+
     let liveCameraStream = null;
     let liveMediaRecorder = null;
     let liveVideoChunks = [];
